@@ -13,6 +13,10 @@ const ES: Record<string, string> = {
   'Videos': 'Videos', 'Notes': 'Notas', 'Topics': 'Temas', 'Search': 'Buscar', 'Sections': 'Secciones', 'Close': 'Cerrar',
   'Day edition': 'Edición de día', 'Night edition': 'Edición de noche', 'Skip to content': 'Saltar al contenido',
 'A space to think out loud.': 'Un espacio para pensar en voz alta.',
+  'I write to understand. Explaining an idea is how I find out whether I really know it.': 'Escribo para entender. Explicar una idea es mi forma de descubrir si de verdad la conozco.',
+  'Ideas explained while they are still being understood.': 'Ideas explicadas mientras todavía las estoy entendiendo.',
+  'Writing to learn, one idea at a time.': 'Escribir para aprender, una idea a la vez.',
+  'Notes from someone still learning, and happy to show the work.': 'Notas de alguien que sigue aprendiendo y no tiene problema en mostrar el proceso.',
   'See all': 'Ver todo', 'All': 'Todo', 'Loading…': 'Cargando…',
 
   // search
