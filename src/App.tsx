@@ -7,6 +7,7 @@ import { Footer, Masthead } from './components/Layout';
 import { VideoModal } from './components/ui';
 import { useStore } from './lib/store';
 import { readLocal, saveLocal } from './lib/utils';
+import { useT } from './lib/i18n';
 import Home from './pages/Home';
 import Daily from './pages/Daily';
 import { Article, Articles } from './pages/Articles';
@@ -27,6 +28,7 @@ export default function App() {
   const loc = useLocation();
   const nav = useNavigate();
   const { toast, errors, status } = useStore();
+  const t = useT();
   const [dark, setDark] = useState<boolean>(() => readLocal('theme', false));
   const [palette, setPalette] = useState(false);
   const [video, setVideo] = useState<any>(null);
@@ -55,7 +57,7 @@ export default function App() {
 
   return (
     <div className="shell">
-      <a href="#main" className="skip">Skip to content</a>
+      <a href="#main" className="skip">{t('Skip to content')}</a>
       {!isAdmin && <Masthead dark={dark} toggleTheme={toggleTheme} openSearch={() => setPalette(true)} />}
       {status === 'loading' && <div className="loading-bar" role="status" aria-label="Loading content" />}
       {errorList.length > 0 && isAdmin && (

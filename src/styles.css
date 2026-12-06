@@ -561,6 +561,12 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
 /* nameplate mark */
 .name-mark { color: var(--kicker); font-style: italic; }
 
+/* language switch */
+.lang-btn { display: inline-flex; align-items: center; gap: 3px; height: 34px; padding: 0 8px; font: 700 11.5px var(--font); letter-spacing: .06em; color: var(--muted); }
+.lang-btn i { font-style: normal; opacity: .5; }
+.lang-btn span.on { color: var(--kicker); }
+.lang-btn:hover { color: var(--text); }
+
 /* nav search */
 .nav-search { display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px var(--font); padding-top: 2px; padding-bottom: 2px; color: var(--text-2); padding-left: 18px; margin-left: 4px; border-left: 1px solid var(--line-hi); }
 .nav-search:hover { color: var(--kicker); }

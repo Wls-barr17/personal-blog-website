@@ -6,12 +6,14 @@ import type { PaperStatus, RecKind } from '../lib/types';
 import { formatDate, matches, relativeDay } from '../lib/utils';
 import { useHashFocus } from '../lib/useHashFocus';
 import { Empty, Reveal, SectionFront, Stars, Tabs } from '../components/ui';
+import { useT } from '../lib/i18n';
 
 /* ---------- Papers ---------- */
 const PAPER_STATUS: Record<PaperStatus, string> = { reading: 'Now reading', read: 'Read', 'to-read': 'To read' };
 
 export function Papers() {
   const { papers } = usePublished();
+  const t = useT();
   useHashFocus([papers.length]);
   const [st, setSt] = useState('All');
   const [q, setQ] = useState('');
@@ -19,11 +21,11 @@ export function Papers() {
   const list = papers.filter(p => (st === 'All' || PAPER_STATUS[p.readingStatus] === st) && matches(q, p.title, p.authors, p.tldr, p.takeaway ?? '', p.tags, p.venue));
   return (
     <main className="wrap page">
-      <SectionFront kicker="Research" title="The Reading Room"><p>Papers, with a short summary and what each one is useful for.</p></SectionFront>
+      <SectionFront kicker="Research" title="The Reading Room"><p>{t('Papers, with a short summary and what each one is useful for.')}</p></SectionFront>
       {papers.length > 0 && (
         <div className="toolbar">
           <Tabs options={opts} value={st} onChange={setSt} />
-          <input className="search-input" placeholder="Title, author, topic" value={q} onChange={e => setQ(e.target.value)} aria-label="Search papers" />
+          <input className="search-input" placeholder={t('Title, author, topic')} value={q} onChange={e => setQ(e.target.value)} aria-label={t('Search papers')} />
         </div>
       )}
       <div className="papers-list">
@@ -31,18 +33,18 @@ export function Papers() {
           <Reveal key={p.id} as="article" delay={(i % 3) * .04} className="paper-entry">
             <div id={p.id}>
               <div className="paper-side">
-                <span className={`status-tag s-${p.readingStatus}`}>{PAPER_STATUS[p.readingStatus]}</span>
+                <span className={`status-tag s-${p.readingStatus}`}>{t(PAPER_STATUS[p.readingStatus])}</span>
                 {(p.venue || p.year) && <span className="venue">{p.venue} {p.year}</span>}
                 <Stars value={p.rating} />
               </div>
               <div className="paper-main">
                 <h2 className="headline">{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a> : p.title}</h2>
                 {p.authors && <span className="byline">{p.authors}</span>}
-                {p.tldr && <p><b className="label">In short.</b> {p.tldr}</p>}
-                {p.takeaway && <p><b className="label">Takeaway.</b> {p.takeaway}</p>}
+                {p.tldr && <p><b className="label">{t('In short.')}</b> {p.tldr}</p>}
+                {p.takeaway && <p><b className="label">{t('Takeaway.')}</b> {p.takeaway}</p>}
                 <div className="entry-meta">
                   {p.tags.map(t => <span key={t} className="tag">#{t}</span>)}
-                  {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="source">Read the paper <ExternalLink size={11} /></a>}
+                  {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="source">{t('Read the paper')} <ExternalLink size={11} /></a>}
                 </div>
               </div>
             </div>
@@ -60,6 +62,7 @@ const REC_LABEL: Record<RecKind, string> = { book: 'Books', tool: 'Tools', cours
 
 export function Picks() {
   const { recommendations } = usePublished();
+  const t = useT();
   useHashFocus([recommendations.length]);
   const groups = useMemo(() => {
     const m = new Map<string, typeof recommendations>();
@@ -68,10 +71,10 @@ export function Picks() {
   }, [recommendations]);
   return (
     <main className="wrap page">
-      <SectionFront kicker="Recommendations" title="Worth Your Time"><p>Books, tools, courses, repositories and podcasts, each with a line on why.</p></SectionFront>
+      <SectionFront kicker="Recommendations" title="Worth Your Time"><p>{t('Books, tools, courses, repositories and podcasts, each with a line on why.')}</p></SectionFront>
       {groups.map(([label, items]) => (
         <section key={label} className="block">
-          <div className="block-head"><h2>{label}</h2></div>
+          <div className="block-head"><h2>{t(label)}</h2></div>
           <div className="cols-3 ruled">
             {items.map((r, i) => (
               <Reveal key={r.id} as="article" delay={(i % 3) * .05} className="pick-entry">
@@ -95,22 +98,23 @@ export function Picks() {
 /* ---------- Projects ---------- */
 export function Projects() {
   const { projects } = usePublished();
+  const t = useT();
   useHashFocus([projects.length]);
   return (
     <main className="wrap page">
-      <SectionFront kicker="Workshop" title="Projects"><p>Things I have built and am building.</p></SectionFront>
+      <SectionFront kicker="Workshop" title="Projects"><p>{t('Things I have built and am building.')}</p></SectionFront>
       <div className="cols-3 ruled projects">
         {projects.map((p, i) => (
           <Reveal key={p.id} as="article" delay={(i % 3) * .06} className="project-entry">
             <div id={p.id}>
               {p.coverImage && <figure><img src={p.coverImage} alt="" loading="lazy" /></figure>}
-              <span className="kicker">{p.progress}</span>
+              <span className="kicker">{t(p.progress)}</span>
               <h2 className="headline">{p.title}</h2>
               <p className="summary">{p.description}</p>
               <span className="byline">{p.technologies.join(' · ')}</span>
               <div className="project-links">
-                {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer"><Github size={13} /> Source</a>}
-                {p.demoUrl && p.demoUrl !== '#' && <a href={p.demoUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={13} /> Live</a>}
+                {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer"><Github size={13} /> {t('Code')}</a>}
+                {p.demoUrl && p.demoUrl !== '#' && <a href={p.demoUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={13} /> {t('Live')}</a>}
               </div>
             </div>
           </Reveal>
@@ -124,9 +128,10 @@ export function Projects() {
 /* ---------- Videos ---------- */
 export function Videos({ playVideo }: { playVideo: (v: any) => void }) {
   const { videos } = usePublished();
+  const t = useT();
   return (
     <main className="wrap page">
-      <SectionFront kicker="Watch" title="Videos"><p>Talks and videos worth watching.</p></SectionFront>
+      <SectionFront kicker="Watch" title="Videos"><p>{t('Talks and videos worth watching.')}</p></SectionFront>
       <div className="cols-3 ruled">
         {videos.map((v, i) => (
           <Reveal key={v.id} as="article" delay={(i % 3) * .06}>
@@ -148,10 +153,11 @@ export function Videos({ playVideo }: { playVideo: (v: any) => void }) {
 /* ---------- Notes ---------- */
 export function Notes() {
   const { notes } = usePublished();
+  const t = useT();
   useHashFocus([notes.length]);
   return (
     <main className="wrap page">
-      <SectionFront kicker="Opinion & asides" title="Notes & Margins"><p>Short thoughts that do not need a whole article.</p></SectionFront>
+      <SectionFront kicker="Opinion & asides" title="Notes & Margins"><p>{t('Short thoughts that do not need a whole article.')}</p></SectionFront>
       <div className="notes-columns">
         {notes.map((n, i) => (
           <Reveal key={n.id} as="article" delay={(i % 3) * .05} className="note-entry">
@@ -172,6 +178,7 @@ export function Notes() {
 /* ---------- Topics ---------- */
 export function Topics() {
   const pub = usePublished();
+  const t = useT();
   useHashFocus();
   const index = useMemo(() => {
     const m = new Map<string, { title: string; href: string; kind: string }[]>();
@@ -185,12 +192,12 @@ export function Topics() {
   }, [pub]);
   return (
     <main className="wrap page">
-      <SectionFront kicker="Index" title="Topics"><p>Every tag across the site, alphabetically.</p></SectionFront>
+      <SectionFront kicker="Index" title="Topics"><p>{t('Every tag across the site, alphabetically.')}</p></SectionFront>
       <div className="topics-index">
-        {index.map(([t, v]) => (
-          <section key={t} id={t} className="topic-entry">
-            <h2>#{t} <small>{v.length}</small></h2>
-            {v.map((x, i) => <Link key={i} to={x.href}><span className="kicker">{x.kind}</span>{x.title}</Link>)}
+        {index.map(([tag, v]) => (
+          <section key={tag} id={tag} className="topic-entry">
+            <h2>#{tag} <small>{v.length}</small></h2>
+            {v.map((x, i) => <Link key={i} to={x.href}><span className="kicker">{t(x.kind)}</span>{x.title}</Link>)}
           </section>
         ))}
       </div>
@@ -214,11 +221,12 @@ export function CustomSection() {
 }
 
 export function NotFound() {
+  const t = useT();
   return (
     <main className="wrap page notfound">
-      <span className="kicker">Error 404</span>
-      <h1>This page is not in today’s edition.</h1>
-      <Link to="/" className="more">Back to the front page ›</Link>
+      <span className="kicker">{t('Error 404')}</span>
+      <h1>{t('This page is not in today’s edition.')}</h1>
+      <Link to="/" className="more">{t('Back to the front page')} ›</Link>
     </main>
   );
 }

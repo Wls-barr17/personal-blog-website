@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import App from './App';
 import { StoreProvider } from './lib/store';
+import { LangProvider } from './lib/i18n';
 import './styles.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <StoreProvider>
-          <App />
+          <LangProvider>
+            <App />
+          </LangProvider>
         </StoreProvider>
       </MotionConfig>
     </BrowserRouter>

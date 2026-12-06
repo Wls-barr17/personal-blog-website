@@ -4,6 +4,7 @@ import { usePublished } from '../lib/store';
 import type { DailyKind } from '../lib/types';
 import { dayKey, formatDate, matches, safeHost, toDay } from '../lib/utils';
 import { useHashFocus } from '../lib/useHashFocus';
+import { useT } from '../lib/i18n';
 import { Empty, Reveal, SectionFront, Tabs } from '../components/ui';
 
 export const DAILY_META: Record<DailyKind, { label: string; color: string; icon: ReactNode }> = {
@@ -16,6 +17,7 @@ export const DAILY_META: Record<DailyKind, { label: string; color: string; icon:
 
 export default function Daily() {
   const { daily } = usePublished();
+  const t = useT();
   useHashFocus([daily.length]);
   const [kind, setKind] = useState('All');
   const [q, setQ] = useState('');
@@ -31,13 +33,13 @@ export default function Daily() {
   return (
     <main className="wrap page">
       <SectionFront kicker="Every day" title="The Daily Briefing">
-        <p>Short dispatches: news worth knowing, things learned, links worth keeping and what got shipped.</p>
+        <p>{t('Short dispatches: news worth knowing, things learned, links worth keeping and what got shipped.')}</p>
       </SectionFront>
 
       {daily.length > 0 && (
         <div className="toolbar">
           <Tabs options={kinds} value={kind} onChange={setKind} />
-          <input className="search-input" placeholder="Search the briefing" value={q} onChange={e => setQ(e.target.value)} aria-label="Search the briefing" />
+          <input className="search-input" placeholder={t('Search the briefing')} value={q} onChange={e => setQ(e.target.value)} aria-label={t('Search the briefing')} />
         </div>
       )}
 
@@ -52,7 +54,7 @@ export default function Daily() {
                   <Reveal key={d.id} as="article" delay={i * .04} className="brief-entry">
                     <div id={d.id}>
                       {d.image && <figure className="brief-photo"><img src={d.image} alt="" loading="lazy" /></figure>}
-                      <span className="kicker" style={{ color: M.color }}>{M.label}</span>
+                      <span className="kicker" style={{ color: M.color }}>{t(M.label)}</span>
                       <h3 className="headline">{d.title}</h3>
                       {d.text && <p>{d.text}</p>}
                       <div className="entry-meta">
@@ -67,7 +69,7 @@ export default function Daily() {
           </section>
         ))}
       </div>
-      {daily.length === 0 && <Empty title="No briefings yet.">The first entry will appear here.</Empty>}
+      {daily.length === 0 && <Empty title="No briefings yet.">{t('The first entry will appear here.')}</Empty>}
       {daily.length > 0 && groups.length === 0 && <Empty title="Nothing matches that filter." />}
     </main>
   );

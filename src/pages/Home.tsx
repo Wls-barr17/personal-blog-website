@@ -8,6 +8,7 @@ import { BlockHead, Reveal, Stars, Ticker } from '../components/ui';
 import Robot from '../components/Robot';
 import { KIND_COLORS, type GraphNode } from '../lib/kinds';
 import { DAILY_META } from './Daily';
+import { useT } from '../lib/i18n';
 
 const KnowledgeGraph = lazy(() => import('../components/KnowledgeGraph'));
 
@@ -22,7 +23,7 @@ function useCountUp(target: number, ms = 1200) {
   }, [target, ms, reduce]);
   return v;
 }
-function Count({ n, label }: { n: number; label: string }) { const v = useCountUp(n); return <span className="hero-count"><b>{v}</b>{label}</span>; }
+function Count({ n, label }: { n: number; label: string }) { const v = useCountUp(n); const t = useT(); return <span className="hero-count"><b>{v}</b>{t(label)}</span>; }
 
 const ABOUT = {
   photo: '/images/wilson.jpeg',
@@ -39,6 +40,7 @@ const ABOUT = {
 
 export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
   const pub = usePublished();
+  const t = useT();
   const nav = useNavigate();
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -69,21 +71,21 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
       {/* ================= HERO ================= */}
       <section className="hero wrap">
         <motion.div className="hero-copy" style={{ opacity: heroFade }}>
-          <motion.span className="kicker" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>{formatDate(todayISO(), 'long')} · Today’s edition</motion.span>
+          <motion.span className="kicker" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>{formatDate(todayISO(), 'long')} · {t('Today’s edition')}</motion.span>
           <h1 className="hero-title">
             {words.map((w, i) => (
               <motion.span key={w} className="hw" initial={reduce ? false : { opacity: 0, y: 50, rotateX: -70 }} animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{ delay: .1 + i * .12, duration: .8, ease: [.2, .7, .2, 1] }}>{w}</motion.span>
+                transition={{ delay: .1 + i * .12, duration: .8, ease: [.2, .7, .2, 1] }}>{t(w)}</motion.span>
             ))}
             <motion.em className="hw red" initial={reduce ? false : { opacity: 0, y: 50, rotateX: -70 }} animate={{ opacity: 1, y: 0, rotateX: 0 }}
-              transition={{ delay: .46, duration: .8, ease: [.2, .7, .2, 1] }}>down.</motion.em>
+              transition={{ delay: .46, duration: .8, ease: [.2, .7, .2, 1] }}>{t('down.')}</motion.em>
           </h1>
           <motion.p className="hero-lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .6 }}>
-            A personal newspaper by <b>Wilson Barrera</b>, software engineer. A daily briefing of what I learn, the papers I read, the things I recommend and the projects I build.
+            {t('A personal newspaper by')} <b>Wilson Barrera</b>, {t('software engineer. A daily briefing of what I learn, the papers I read, the things I recommend and the projects I build.')}
           </motion.p>
           <motion.div className="hero-cta" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .75 }}>
-            <Link to="/daily" className="btn primary">Read today’s Daily <ArrowRight size={15} /></Link>
-            <Link to="/blog" className="btn ghost">Latest articles</Link>
+            <Link to="/daily" className="btn primary">{t('Read today’s Daily')} <ArrowRight size={15} /></Link>
+            <Link to="/blog" className="btn ghost">{t('Latest articles')}</Link>
           </motion.div>
           {total > 0 && (
             <motion.div className="hero-counts" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .9 }}>
@@ -98,7 +100,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
           <div className="hero-disc" aria-hidden="true" />
           <Robot />
         </motion.div>
-        <a href="#today" className="scroll-cue" aria-label="Scroll to today’s Daily"><ArrowDown size={16} /></a>
+        <a href="#today" className="scroll-cue" aria-label={t('Scroll to today’s Daily')}><ArrowDown size={16} /></a>
       </section>
 
       <div className="wrap"><Ticker label="Latest" items={pub.daily.slice(0, 8).map(d => ({ key: d.id, text: d.title, to: `/daily#${d.id}` }))} /></div>
@@ -116,14 +118,14 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
               </Link>
             </Reveal>
             <Reveal className="df-copy" delay={.1}>
-              <span className="kicker" style={{ color: DAILY_META[today.kind]?.color }}>{DAILY_META[today.kind]?.label} · {relativeDay(today.date)}</span>
+              <span className="kicker" style={{ color: DAILY_META[today.kind]?.color }}>{t(DAILY_META[today.kind]?.label ?? '')} · {relativeDay(today.date)}</span>
               <Link to={`/daily#${today.id}`}><h2 className="headline xl">{today.title}</h2></Link>
               {today.text && <p className="deck">{today.text}</p>}
-              {today.url && <a className="source" href={today.url} target="_blank" rel="noreferrer">{today.source || 'Source'} <ArrowUpRight size={12} /></a>}
+              {today.url && <a className="source" href={today.url} target="_blank" rel="noreferrer">{today.source || t('Source')} <ArrowUpRight size={12} /></a>}
               {moreDaily.length > 0 && (
                 <ul className="df-more">
                   {moreDaily.map(d => (
-                    <li key={d.id}><Link to={`/daily#${d.id}`}><span className="kicker" style={{ color: DAILY_META[d.kind]?.color }}>{DAILY_META[d.kind]?.label} · {relativeDay(d.date)}</span><strong>{d.title}</strong></Link></li>
+                    <li key={d.id}><Link to={`/daily#${d.id}`}><span className="kicker" style={{ color: DAILY_META[d.kind]?.color }}>{t(DAILY_META[d.kind]?.label ?? '')} · {relativeDay(d.date)}</span><strong>{d.title}</strong></Link></li>
                   ))}
                 </ul>
               )}
@@ -132,7 +134,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
         ) : (
           <Reveal className="soon">
             <Robot className="mini" />
-            <div><span className="kicker">Coming soon</span><h3 className="headline">Today’s entry is on its way.</h3><p className="summary">The daily briefing will show up here: one photo, one idea, every day.</p></div>
+            <div><span className="kicker">{t('Coming soon')}</span><h3 className="headline">{t('Today’s entry is on its way.')}</h3><p className="summary">{t('The daily briefing will show up here: one photo, one idea, every day.')}</p></div>
           </Reveal>
         )}
       </section>
@@ -145,26 +147,26 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
             <Reveal as="article" className="ab-lead">
               <Link to={`/blog/${lead.slug}`}>
                 {lead.cover && <figure><img src={lead.cover} alt="" /></figure>}
-                <span className="kicker">{lead.category || 'Article'}</span>
+                <span className="kicker">{lead.category || t('Article')}</span>
                 <h2 className="headline xl">{lead.title}</h2>
                 {lead.excerpt && <p className="deck">{lead.excerpt}</p>}
-                <span className="byline">By Wilson Barrera · {formatDate(lead.date)} · {lead.minutes} min read</span>
+                <span className="byline">{t('By Wilson Barrera')} · {formatDate(lead.date)} · {t('{n} min read', { n: lead.minutes })}</span>
               </Link>
             </Reveal>
             <div className="ab-list">
               {otherPosts.map((p, i) => (
                 <Reveal key={p.id} as="article" delay={i * .06} className="ab-item">
                   <Link to={`/blog/${p.slug}`}>
-                    <div><span className="kicker">{p.category}</span><h3 className="headline">{p.title}</h3><span className="byline">{formatDate(p.date)} · {p.minutes} min</span></div>
+                    <div><span className="kicker">{p.category}</span><h3 className="headline">{p.title}</h3><span className="byline">{formatDate(p.date)} · {t('{n} min', { n: p.minutes })}</span></div>
                     {p.cover && <figure><img src={p.cover} alt="" loading="lazy" /></figure>}
                   </Link>
                 </Reveal>
               ))}
-              {otherPosts.length === 0 && <p className="muted small">More stories soon.</p>}
+              {otherPosts.length === 0 && <p className="muted small">{t('More stories soon.')}</p>}
             </div>
           </div>
         ) : (
-          <Reveal className="soon"><div><span className="kicker">Coming soon</span><h3 className="headline">The first article is being written.</h3></div></Reveal>
+          <Reveal className="soon"><div><span className="kicker">{t('Coming soon')}</span><h3 className="headline">{t('The first article is being written.')}</h3></div></Reveal>
         )}
       </section>
 
@@ -193,7 +195,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
               </div>
             </div>
           ) : (
-            <Reveal className="soon dark"><Play size={26} /><div><span className="kicker light">Coming soon</span><h3 className="headline">Videos worth watching will be featured here.</h3></div></Reveal>
+            <Reveal className="soon dark"><Play size={26} /><div><span className="kicker light">{t('Coming soon')}</span><h3 className="headline">{t('Videos worth watching will be featured here.')}</h3></div></Reveal>
           )}
         </div>
       </section>
@@ -204,13 +206,13 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
         <div className="about-grid">
           <Reveal className="about-photo">
             <figure><img src={ABOUT.photo} alt="Wilson Barrera" loading="lazy" /></figure>
-            <span className="caption">Wilson Barrera · Software engineer, Colombia</span>
+            <span className="caption">{t('Wilson Barrera · Software engineer, Colombia')}</span>
           </Reveal>
           <Reveal className="about-copy" delay={.1}>
-            <h2 className="about-lead">{ABOUT.lead}</h2>
-            <p className="dropcap-p">{ABOUT.body}</p>
-            <p>{ABOUT.body2}</p>
-            <dl className="facts">{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <h2 className="about-lead">{t(ABOUT.lead)}</h2>
+            <p className="dropcap-p">{t(ABOUT.body)}</p>
+            <p>{t(ABOUT.body2)}</p>
+            <dl className="facts">{ABOUT.facts.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}</dl>
             <div className="about-links">
               <a href="https://github.com/Wls-barr17" target="_blank" rel="noreferrer" className="btn ghost small"><Github size={14} /> GitHub</a>
               <a href="https://www.linkedin.com/in/wilson-bbarrera" target="_blank" rel="noreferrer" className="btn ghost small"><Linkedin size={14} /> LinkedIn</a>
@@ -219,7 +221,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
         </div>
         <div className="cols-3 ruled does">
           {ABOUT.does.map((d, i) => (
-            <Reveal key={d.t} delay={i * .06}><span className="does-num">0{i + 1}</span><h3 className="headline">{d.t}</h3><p className="summary">{d.b}</p></Reveal>
+            <Reveal key={d.t} delay={i * .06}><span className="does-num">0{i + 1}</span><h3 className="headline">{t(d.t)}</h3><p className="summary">{t(d.b)}</p></Reveal>
           ))}
         </div>
       </section>
@@ -233,7 +235,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
               <Reveal key={p.id} as="article" delay={i * .06} className="project-sm">
                 <Link to={`/projects#${p.id}`}>
                   {p.coverImage && <figure><img src={p.coverImage} alt="" loading="lazy" /></figure>}
-                  <span className="kicker">{p.progress}</span>
+                  <span className="kicker">{t(p.progress)}</span>
                   <h3 className="headline">{p.title}</h3>
                   <p className="summary">{p.description}</p>
                   <span className="byline">{p.technologies.join(' · ')}</span>
@@ -252,7 +254,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
             {pub.papers.slice(0, 3).map((p, i) => (
               <Reveal key={p.id} as="article" delay={i * .06}>
                 <Link to={`/papers#${p.id}`}>
-                  <span className="kicker">{p.readingStatus === 'reading' ? 'Now reading' : p.readingStatus === 'read' ? 'Read' : 'To read'}{p.venue && ` · ${p.venue} ${p.year}`}</span>
+                  <span className="kicker">{t(p.readingStatus === 'reading' ? 'Now reading' : p.readingStatus === 'read' ? 'Read' : 'To read')}{p.venue && ` · ${p.venue} ${p.year}`}</span>
                   <h3 className="headline">{p.title}</h3>
                   {p.authors && <span className="byline">{p.authors}</span>}
                   {p.tldr && <p className="summary">{p.tldr}</p>}
@@ -270,7 +272,7 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
             {pub.recommendations.slice(0, 4).map((r, i) => (
               <Reveal key={r.id} as="article" delay={i * .05}>
                 <a href={r.url} target="_blank" rel="noreferrer">
-                  <span className="kicker">{r.kind}</span>
+                  <span className="kicker">{t(r.kind)}</span>
                   <h3 className="headline">{r.title}</h3>
                   <span className="byline">{r.creator}</span>
                   {r.why && <p className="summary">{r.why}</p>}
@@ -298,10 +300,10 @@ export default function Home({ playVideo }: { playVideo: (v: any) => void }) {
           <BlockHead title="Map of Ideas" />
           <Reveal className="graph-panel">
             <div className="graph-copy">
-              <span className="kicker light">Interactive</span>
-              <h3>Everything published, connected by shared topics.</h3>
-              <p>Drag to rotate. Hover a point to read its title, click to open it.</p>
-              <div className="graph-legend">{Object.entries(KIND_COLORS).filter(([k]) => k !== 'project' && k !== 'video').map(([k, c]) => <span key={k}><i style={{ background: c }} />{k}</span>)}</div>
+              <span className="kicker light">{t('Interactive')}</span>
+              <h3>{t('Everything published, connected by shared topics.')}</h3>
+              <p>{t('Drag to rotate. Hover a point to read its title, click to open it.')}</p>
+              <div className="graph-legend">{Object.entries(KIND_COLORS).filter(([k]) => k !== 'project' && k !== 'video').map(([k, c]) => <span key={k}><i style={{ background: c }} />{t(k)}</span>)}</div>
             </div>
             <div className="graph-stage"><Suspense fallback={null}><KnowledgeGraph nodes={nodes} onSelect={href => nav(href)} /></Suspense></div>
           </Reveal>

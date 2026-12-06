@@ -36,19 +36,25 @@ export function toDay(value: any): Date | null {
 }
 export const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
+// Locale used for dates; set by the language provider (src/lib/i18n.tsx).
+let lang: 'en' | 'es' = 'en';
+export const setLocale = (l: 'en' | 'es') => { lang = l; };
+
 export function formatDate(value: any, style: 'short' | 'long' = 'short') {
   const d = toDay(value);
   if (!d) return typeof value === 'string' ? value : '';
-  return new Intl.DateTimeFormat('en-US', style === 'long' ? { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }).format(d);
+  const out = new Intl.DateTimeFormat(lang === 'es' ? 'es-CO' : 'en-US', style === 'long' ? { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }).format(d);
+  return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
 export function relativeDay(value: any) {
   const d = toDay(value); if (!d) return '';
   const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const diff = Math.round((today.getTime() - d.getTime()) / 86400000);
-  if (diff === 0) return 'Today';
-  if (diff === 1) return 'Yesterday';
-  if (diff > 1 && diff < 7) return `${diff} days ago`;
+  const es = lang === 'es';
+  if (diff === 0) return es ? 'Hoy' : 'Today';
+  if (diff === 1) return es ? 'Ayer' : 'Yesterday';
+  if (diff > 1 && diff < 7) return es ? `Hace ${diff} días` : `${diff} days ago`;
   return formatDate(d);
 }
 

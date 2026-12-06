@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { CornerDownLeft, Search } from 'lucide-react';
 import { usePublished } from '../lib/store';
 import { matches, stripTags } from '../lib/utils';
+import { useT } from '../lib/i18n';
 
 type Result = { key: string; kind: string; title: string; sub: string; run: () => void; title_: string; body: string };
 
 /** Site search: matches only the titles and text of published content. */
 export default function CommandPalette({ close, go, playVideo }: { close: () => void; go: (to: string) => void; playVideo: (v: any) => void }) {
   const pub = usePublished();
+  const t = useT();
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);
@@ -44,12 +46,12 @@ export default function CommandPalette({ close, go, playVideo }: { close: () => 
 
   return (
     <motion.div className="backdrop palette-backdrop" onClick={close} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <motion.div className="palette" role="dialog" aria-label="Search" onClick={e => e.stopPropagation()}
+      <motion.div className="palette" role="dialog" aria-label={t('Search')} onClick={e => e.stopPropagation()}
         initial={{ opacity: 0, y: -16, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ type: 'spring', stiffness: 420, damping: 34 }}>
         <div className="palette-input">
           <Search size={17} />
-          <input autoFocus value={q} onChange={e => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search by title or text…"
-            aria-label="Search" aria-controls="palette-results" aria-activedescendant={results[active] ? `pr-${active}` : undefined} />
+          <input autoFocus value={q} onChange={e => setQ(e.target.value)} onKeyDown={onKey} placeholder={t('Search by title or text…')}
+            aria-label={t('Search')} aria-controls="palette-results" aria-activedescendant={results[active] ? `pr-${active}` : undefined} />
           <kbd>esc</kbd>
         </div>
         <div className="palette-results" id="palette-results" role="listbox" ref={list}>
@@ -57,12 +59,12 @@ export default function CommandPalette({ close, go, playVideo }: { close: () => 
             <button key={r.key} id={`pr-${i}`} data-i={i} role="option" aria-selected={i === active} className={i === active ? 'on' : ''}
               onMouseMove={() => setActive(i)} onClick={() => choose(r)}>
               <span className="pr-main"><b>{r.title}</b>{r.sub && <small>{r.sub}</small>}</span>
-              <span className="pr-kind">{r.kind}</span>
+              <span className="pr-kind">{t(r.kind)}</span>
               {i === active && <CornerDownLeft size={13} />}
             </button>
           ))}
-          {!q.trim() && <div className="palette-empty">Type to search the titles and text of everything published.</div>}
-          {q.trim() && results.length === 0 && <div className="palette-empty">No titles or text match “{q}”.</div>}
+          {!q.trim() && <div className="palette-empty">{t('Type to search the titles and text of everything published.')}</div>}
+          {q.trim() && results.length === 0 && <div className="palette-empty">{t('No titles or text match “{q}”.', { q })}</div>}
         </div>
       </motion.div>
     </motion.div>
