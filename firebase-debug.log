@@ -1,0 +1,69 @@
+[debug] [2026-12-06T21:41:40.429Z] ----------------------------------------------------------------------
+[debug] [2026-12-06T21:41:40.432Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\wilso\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules --debug
+[debug] [2026-12-06T21:41:40.432Z] CLI Version:   15.38.1
+[debug] [2026-12-06T21:41:40.432Z] Platform:      win32
+[debug] [2026-12-06T21:41:40.432Z] Node Version:  v24.21.0
+[debug] [2026-12-06T21:41:40.432Z] Detected Agent: claude-code_2-1-337_agent
+[debug] [2026-12-06T21:41:40.432Z] Time:          Sun Dec 06 2026 16:41:40 GMT-0500 (Colombia Standard Time)
+[debug] [2026-12-06T21:41:40.432Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-06T21:41:41.481Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-06T21:41:41.481Z] > authorizing via signed-in user (yunior172005@gmail.com)
+[debug] [2026-12-06T21:41:41.482Z] [iam] checking project notebook-personal-17 for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-12-06T21:41:41.491Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:41.491Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:41.492Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/notebook-personal-17:testIamPermissions [none]
+[debug] [2026-12-06T21:41:41.492Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/notebook-personal-17:testIamPermissions  x-goog-user-project=notebook-personal-17
+[debug] [2026-12-06T21:41:41.492Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/notebook-personal-17:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-12-06T21:41:42.039Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/notebook-personal-17:testIamPermissions 200
+[debug] [2026-12-06T21:41:42.039Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/notebook-personal-17:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'notebook-personal-17'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-06T21:41:42.042Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:42.042Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:42.042Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/notebook-personal-17/databases/(default) [none]
+[debug] [2026-12-06T21:41:42.798Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/notebook-personal-17/databases/(default) 200
+[debug] [2026-12-06T21:41:42.798Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/notebook-personal-17/databases/(default) {"name":"projects/notebook-personal-17/databases/(default)","uid":"d222a234-9a9f-4af2-875d-06e53e79a3ba","createTime":"2026-11-02T17:12:46.456979Z","updateTime":"2026-11-02T17:12:46.456979Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-06T20:41:42.958719Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IMneg83fv5gDMJWr7t+vn5gD"}
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-12-06T21:41:42.799Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:42.799Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:42.799Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17:test [none]
+[debug] [2026-12-06T21:41:42.799Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17:test [omitted]
+[debug] [2026-12-06T21:41:43.218Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17:test 200
+[debug] [2026-12-06T21:41:43.219Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17:test {}
+[info] +  cloud.firestore: rules file firestore.rules compiled successfully 
+[debug] [2026-12-06T21:41:43.219Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.220Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.220Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases pageSize=10&pageToken=
+[debug] [2026-12-06T21:41:43.381Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases 200
+[debug] [2026-12-06T21:41:43.381Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases {"releases":[{"name":"projects/notebook-personal-17/releases/cloud.firestore","rulesetName":"projects/notebook-personal-17/rulesets/9c894f82-3c14-4d36-ac50-a8d33fb9d335","createTime":"2026-11-02T17:12:47.877885Z","updateTime":"2026-11-02T18:15:07.449863Z"}]}
+[debug] [2026-12-06T21:41:43.382Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.382Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.382Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets/9c894f82-3c14-4d36-ac50-a8d33fb9d335 [none]
+[debug] [2026-12-06T21:41:43.543Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets/9c894f82-3c14-4d36-ac50-a8d33fb9d335 200
+[debug] [2026-12-06T21:41:43.543Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets/9c894f82-3c14-4d36-ac50-a8d33fb9d335 [omitted]
+[info] i  firestore: uploading rules firestore.rules... 
+[debug] [2026-12-06T21:41:43.544Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.544Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.544Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets [none]
+[debug] [2026-12-06T21:41:43.544Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets [omitted]
+[debug] [2026-12-06T21:41:43.877Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets 200
+[debug] [2026-12-06T21:41:43.877Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/rulesets {"name":"projects/notebook-personal-17/rulesets/0dccc8b0-935b-4873-a4e0-7990ba2e1b31","source":{"files":[{"content":"rules_version = '2';\r\nservice cloud.firestore {\r\n  match /databases/{database}/documents {\r\n    function isAdmin() { return request.auth != null && request.auth.token.admin == true; }\r\n    function projectPinRegistryIsValid(id) {\r\n      let pinDoc = getAfter(/databases/$(database)/documents/settings/projectPins).data;\r\n      return pinDoc.pinnedIds.size() <= 3\r\n        && ((request.resource.data.pinned == true && id in pinDoc.pinnedIds)\r\n        || (request.resource.data.pinned != true && !(id in pinDoc.pinnedIds)));\r\n    }\r\n    match /posts/{id} { allow read: if resource.data.status == 'published' || resource.data.visibility == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }\r\n    match /videos/{id} { allow read: if resource.data.status == 'published' || resource.data.visibility == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }\r\n    match /projects/{id} { allow read: if resource.data.visibility == 'published' || resource.data.status == 'published' || isAdmin(); allow create, update: if isAdmin() && projectPinRegistryIsValid(id); allow delete: if isAdmin(); }\r\n    match /notes/{id} { allow read: if resource.data.status == 'published' || resource.data.visibility == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }\r\n    match /daily/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }\r\n    match /papers/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }\r\n    match /recommendations/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }\r\n    match /categories/{id} { allow read: if true; allow write: if isAdmin(); }\r\n    match /tags/{id} { allow read: if true; allow write: if isAdmin(); }\r\n    match /sections/{id} { allow read: if resource.data.enabled == true || isAdmin(); allow write: if isAdmin(); }\r\n    // Only the intentionally public site profile can be read without an admin claim.\r\n    // Internal settings (including the project pin registry) must never be enumerable publicly.\r\n    match /settings/{id} {\r\n      allow read: if id == 'site' || isAdmin();\r\n      allow write: if isAdmin() && (id != 'projectPins' || request.resource.data.pinnedIds is list && request.resource.data.pinnedIds.size() <= 3);\r\n    }\r\n    match /media/{id} { allow read: if true; allow write: if isAdmin(); }\r\n    match /users/{id} { allow read, write: if isAdmin() && request.auth.uid == id; }\r\n  }\r\n}\r\n","name":"firestore.rules"}]},"createTime":"2026-12-06T21:41:44.027743Z","metadata":{"services":["cloud.firestore"]}}
+[debug] [2026-12-06T21:41:43.877Z] [rules] created ruleset projects/notebook-personal-17/rulesets/0dccc8b0-935b-4873-a4e0-7990ba2e1b31
+[debug] [2026-12-06T21:41:43.877Z] [rules] releasing cloud.firestore with ruleset projects/notebook-personal-17/rulesets/0dccc8b0-935b-4873-a4e0-7990ba2e1b31
+[debug] [2026-12-06T21:41:43.877Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.878Z] Checked if tokens are valid: true, expires at: 1796594635563
+[debug] [2026-12-06T21:41:43.878Z] >>> [apiv2][query] PATCH https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases/cloud.firestore [none]
+[debug] [2026-12-06T21:41:43.878Z] >>> [apiv2][body] PATCH https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases/cloud.firestore {"release":{"name":"projects/notebook-personal-17/releases/cloud.firestore","rulesetName":"projects/notebook-personal-17/rulesets/0dccc8b0-935b-4873-a4e0-7990ba2e1b31"}}
+[debug] [2026-12-06T21:41:44.213Z] <<< [apiv2][status] PATCH https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases/cloud.firestore 200
+[debug] [2026-12-06T21:41:44.213Z] <<< [apiv2][body] PATCH https://firebaserules.googleapis.com/v1/projects/notebook-personal-17/releases/cloud.firestore {"name":"projects/notebook-personal-17/releases/cloud.firestore","rulesetName":"projects/notebook-personal-17/rulesets/0dccc8b0-935b-4873-a4e0-7990ba2e1b31","createTime":"2026-11-02T17:12:47.877885Z","updateTime":"2026-12-06T21:41:44.363277Z"}
+[debug] [2026-12-06T21:41:44.213Z] [rules] updated release projects/notebook-personal-17/releases/cloud.firestore
+[info] +  firestore: released rules firestore.rules to cloud.firestore 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/notebook-personal-17/overview

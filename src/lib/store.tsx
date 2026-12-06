@@ -61,7 +61,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!firebaseEnabled) return;
     return watchSiteSettings(s => setSettings({
-      title: s.title && s.title !== 'Cuaderno' ? s.title : DEFAULT_SETTINGS.title,
+      // The site name is fixed in code so an old value stored in Firestore can't replace it.
+      title: DEFAULT_SETTINGS.title,
       description: s.description && s.description !== 'Un espacio independiente para compartir ideas.' ? s.description : DEFAULT_SETTINGS.description,
       footer: s.footer && s.footer !== 'Un espacio para pensar en voz alta.' ? s.footer : DEFAULT_SETTINGS.footer,
     }), () => { /* settings are optional; defaults stay */ });
