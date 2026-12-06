@@ -56,7 +56,7 @@ export default function App() {
   return (
     <div className="shell">
       <a href="#main" className="skip">Skip to content</a>
-      {!isAdmin && <Masthead dark={dark} toggleTheme={toggleTheme} openSearch={() => setPalette(true)} />}
+      {!isAdmin && <Masthead dark={dark} toggleTheme={toggleTheme} />}
       {status === 'loading' && <div className="loading-bar" role="status" aria-label="Loading content" />}
       {errorList.length > 0 && isAdmin && (
         <div className="banner" role="alert">Firestore could not load: {errorList.map(([n, m]) => <span key={n}><b>{n}</b> — {m}</span>)} <small>Deploy the latest <code>firestore.rules</code> so new collections (daily, papers, recommendations) are readable.</small></div>

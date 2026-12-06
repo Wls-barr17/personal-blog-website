@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Github, Linkedin, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
 import { useStore } from '../lib/store';
-import { formatDate, todayISO } from '../lib/utils';
 
 export const NAV = [
   { to: '/daily', label: 'Daily' },
@@ -19,7 +18,7 @@ function SectionLinks() {
   return <>{NAV.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? 'on' : ''}>{n.label}</NavLink>)}</>;
 }
 
-export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; toggleTheme: () => void; openSearch: () => void }) {
+export function Masthead({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => void }) {
   const { settings } = useStore();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
@@ -32,11 +31,9 @@ export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; tog
     const f = () => setCompact(window.scrollY > (home ? 230 : 140));
     f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f);
   }, [home]);
-  const mac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform);
 
   const Actions = (
     <div className="mast-actions">
-      <button className="icon-btn" onClick={openSearch} aria-label={`Search (${mac ? '⌘' : 'Ctrl'} K)`} title={`Search · ${mac ? '⌘' : 'Ctrl'} K`}><Search size={16} /></button>
       <button className="icon-btn" onClick={toggleTheme} aria-label={dark ? 'Day edition' : 'Night edition'} title={dark ? 'Day edition' : 'Night edition'}>{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
       <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Sections" aria-expanded={open}>{open ? <X size={18} /> : <Menu size={18} />}</button>
     </div>
@@ -45,12 +42,10 @@ export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; tog
   return (
     <>
       <header className={`masthead ${home ? 'is-home' : ''}`}>
-        <div className="wrap mast-top">
-          <span className="mast-date">{formatDate(todayISO(), 'long')}</span>
-          {Actions}
-        </div>
-        <motion.div className="wrap" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
+        <motion.div className="wrap mast-top" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
+          <span aria-hidden="true" />
           <Link to="/" className="nameplate">{settings.title}</Link>
+          {Actions}
         </motion.div>
         <nav className="wrap sections-nav" aria-label="Sections"><SectionLinks /></nav>
       </header>
