@@ -14,7 +14,7 @@ export const NAV = [
   { to: '/notes', label: 'Notes' },
 ];
 
-/** Site name with its last word set apart in the accent color: "The Daily *B.*" */
+/** Site name with its last word set apart in the accent color: "The Daily *Barr*" */
 function Name({ title }: { title: string }) {
   const i = title.trim().lastIndexOf(' ');
   if (i < 0) return <>{title}</>;

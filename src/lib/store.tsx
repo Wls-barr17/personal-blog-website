@@ -9,7 +9,7 @@ import { readLocal, saveLocal, toDay } from './utils';
 const NAMES: CollectionName[] = ['posts', 'daily', 'papers', 'recommendations', 'projects', 'videos', 'notes', 'sections'];
 const LOCAL_KEY = 'notebook:v3';
 const DEFAULT_SETTINGS: SiteSettings = {
-  title: 'The Daily B.',
+  title: 'The Daily Barr',
   description: 'I am Wilson Barrera, a software engineer. A daily log of what I build, read and learn — projects, papers and recommendations.',
   footer: 'A space to think out loud.',
 };

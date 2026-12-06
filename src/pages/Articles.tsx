@@ -72,7 +72,7 @@ export function Article() {
   const [active, setActive] = useState('');
   const { html, toc } = useMemo(() => withHeadingIds(post?.content || ''), [post?.content]);
 
-  useEffect(() => { if (post) document.title = `${post.title} — The Daily B.`; return () => { document.title = 'The Daily B. — Wilson Barrera'; }; }, [post]);
+  useEffect(() => { if (post) document.title = `${post.title} — The Daily Barr`; return () => { document.title = 'The Daily Barr — Wilson Barrera'; }; }, [post]);
 
   useEffect(() => {
     const root = body.current; if (!root) return;
