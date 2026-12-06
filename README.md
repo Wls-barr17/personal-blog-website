@@ -1,15 +1,13 @@
-# Notebook — personal knowledge hub (v2)
+# Notebook — personal blog (v2, newspaper edition)
 
-A personal blog and daily log built with React, TypeScript, Vite, Three.js, Framer Motion and Firebase.
+A personal blog with a newspaper-style layout, built with React, TypeScript, Vite, Framer Motion, Three.js and Firebase. The site ships **with no sample content**: everything comes from what you publish in the admin. The only exception is a fallback list of the projects from the portfolio, which shows until you publish your own projects.
 
-- **Daily log** (`/daily`): short entries (TIL, news, link, thought, shipped) with a timeline, a heatmap and a streak counter.
-- **Articles** (`/blog/:slug`): real URLs per post, a table of contents generated from the headings, a reading progress bar, copy buttons on code, previous/next.
-- **Papers** (`/papers`): reading list with a TL;DR, a takeaway, status (to read / reading / read) and a rating.
-- **Picks** (`/picks`): recommended books, tools, courses, repos and podcasts.
-- **Projects, Videos, Notes, Topics** (cross-content tag cloud).
-- **Home**: an interactive 3D knowledge graph (every post is a node; nodes that share tags are connected), a bento grid and an activity heatmap.
-- An interactive particle background, 3D tilt cards, page transitions, light/dark themes, and a command palette (`Ctrl/⌘ K` or `/`).
-- **Admin** (`/admin`): a schema-driven CMS for every collection, plus a quick "Today's log" box (Ctrl+Enter to publish).
+- **Front page**: masthead with the date, a ticker of the latest daily entries, a lead story, secondary stories, a Daily Briefing column, then Reading Room, Recommended, Projects, Notes and Videos. Blocks only appear when they have content. Once there are at least 6 published items, a 3D "Map of Ideas" appears.
+- **Daily** (`/daily`): briefing grouped by day (TIL, News, Link, Thought, Shipped).
+- **Articles** (`/blog/:slug`): one URL per article, a drop cap, a table of contents, and copy buttons on code blocks.
+- **Papers** (`/papers`), **Picks** (`/picks`), **Projects**, **Videos**, **Notes**, **Topics**.
+- Day/night editions, search with `Ctrl/⌘ K` or `/`.
+- **Admin** (`/admin`): not linked from the public site. Type the URL directly. Includes a quick "Today's log" box and an "Import my portfolio projects" button.
 
 ## Run locally
 

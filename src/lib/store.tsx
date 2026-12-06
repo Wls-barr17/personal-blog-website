@@ -4,10 +4,10 @@ import { auth, firebaseEnabled } from '../firebase';
 import { deleteContent, saveContent, saveProjectWithPinLimit, saveSiteSettings, watchContent, watchSiteSettings } from '../firebase-services';
 import { demo } from '../data/demo';
 import type { AnyItem, CollectionName, Collections, SiteSettings } from './types';
-import { readLocal, saveLocal } from './utils';
+import { readLocal, saveLocal, toDay } from './utils';
 
 const NAMES: CollectionName[] = ['posts', 'daily', 'papers', 'recommendations', 'projects', 'videos', 'notes', 'sections'];
-const LOCAL_KEY = 'notebook:v2';
+const LOCAL_KEY = 'notebook:v3';
 const DEFAULT_SETTINGS: SiteSettings = {
   title: 'Notebook',
   description: 'I am Wilson Barrera, a software engineer. A daily log of what I build, read and learn — projects, papers and recommendations.',
@@ -122,10 +122,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 export function usePublished() {
   const { data } = useStore();
   return useMemo(() => {
-    const pub = <T extends { status?: string }>(xs: T[]) => xs.filter(x => x.status !== 'draft');
+    // Published only, newest first.
+    const pub = <T extends { status?: string; date?: string }>(xs: T[]) => xs.filter(x => x.status !== 'draft')
+      .map((x, i) => ({ x, i, t: toDay(x.date)?.getTime() ?? 0 })).sort((a, b) => b.t - a.t || a.i - b.i).map(o => o.x);
     return {
       posts: pub(data.posts), daily: pub(data.daily), papers: pub(data.papers), recommendations: pub(data.recommendations),
-      projects: pub(data.projects), videos: pub(data.videos), notes: pub(data.notes),
+      // Until you publish projects in Firestore, show your portfolio projects.
+      projects: pub(firebaseEnabled && data.projects.length === 0 ? demo.projects : data.projects), videos: pub(data.videos), notes: pub(data.notes),
       sections: data.sections.filter(s => s.enabled),
     };
   }, [data]);

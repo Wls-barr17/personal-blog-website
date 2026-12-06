@@ -2,9 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import Background from './components/Background';
 import CommandPalette from './components/CommandPalette';
-import { Footer, Header } from './components/Layout';
+import { Footer, Masthead } from './components/Layout';
 import { VideoModal } from './components/ui';
 import { useStore } from './lib/store';
 import { readLocal, saveLocal } from './lib/utils';
@@ -28,7 +27,7 @@ export default function App() {
   const loc = useLocation();
   const nav = useNavigate();
   const { toast, errors, status } = useStore();
-  const [dark, setDark] = useState<boolean>(() => readLocal('theme', window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true));
+  const [dark, setDark] = useState<boolean>(() => readLocal('theme', false));
   const [palette, setPalette] = useState(false);
   const [video, setVideo] = useState<any>(null);
   const isAdmin = loc.pathname.startsWith('/admin');
@@ -57,8 +56,7 @@ export default function App() {
   return (
     <div className="shell">
       <a href="#main" className="skip">Skip to content</a>
-      <Background />
-      {!isAdmin && <Header dark={dark} toggleTheme={toggleTheme} openSearch={() => setPalette(true)} />}
+      {!isAdmin && <Masthead dark={dark} toggleTheme={toggleTheme} openSearch={() => setPalette(true)} />}
       {status === 'loading' && <div className="loading-bar" role="status" aria-label="Loading content" />}
       {errorList.length > 0 && isAdmin && (
         <div className="banner" role="alert">Firestore could not load: {errorList.map(([n, m]) => <span key={n}><b>{n}</b> — {m}</span>)} <small>Deploy the latest <code>firestore.rules</code> so new collections (daily, papers, recommendations) are readable.</small></div>

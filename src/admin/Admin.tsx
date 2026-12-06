@@ -14,6 +14,7 @@ type AnyItem = Exclude<StoreItem, Section>;
 import { formatDate, matches, readingMinutes, slugify, todayISO } from '../lib/utils';
 import { SCHEMAS, type ContentTab, type Field } from './schema';
 import { DAILY_META } from '../pages/Daily';
+import { demo } from '../data/demo';
 
 type Tab = 'overview' | ContentTab | 'sections' | 'settings';
 const ICONS: Record<Tab, ReactNode> = {
@@ -249,6 +250,12 @@ export default function Admin() {
               </div>
             ))}
             {items.length === 0 && <div className="muted pad">Nothing here yet.</div>}
+            {contentTab === 'projects' && firebaseEnabled && data.projects.length === 0 && (
+              <div className="pad"><button className="btn primary" onClick={async () => {
+                try { for (const p of demo.projects) await save('projects', { ...p, date: todayISO() }, true); notify(`Imported ${demo.projects.length} projects`); }
+                catch (e: any) { notify(e.message || 'Import failed'); }
+              }}><Upload size={15} /> Import my {demo.projects.length} portfolio projects</button></div>
+            )}
           </div>
         )}
 

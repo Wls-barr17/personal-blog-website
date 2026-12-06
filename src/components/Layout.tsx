@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Command, Github, Linkedin, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Github, Linkedin, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { formatDate, todayISO } from '../lib/utils';
 
 export const NAV = [
   { to: '/daily', label: 'Daily' },
@@ -14,65 +15,75 @@ export const NAV = [
   { to: '/notes', label: 'Notes' },
 ];
 
-export function Logo({ title }: { title: string }) {
-  return (
-    <Link to="/" className="logo" aria-label={`${title} home`}>
-      <span className="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 25V7l10 12 10-12v18" /><circle cx="16" cy="19" r="2.4" /></svg></span>
-      <span>{title}<span className="accent">.</span></span>
-    </Link>
-  );
+function SectionLinks() {
+  return <>{NAV.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? 'on' : ''}>{n.label}</NavLink>)}</>;
 }
 
-export function Header({ dark, toggleTheme, openSearch }: { dark: boolean; toggleTheme: () => void; openSearch: () => void }) {
+export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; toggleTheme: () => void; openSearch: () => void }) {
   const { settings } = useStore();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const loc = useLocation();
+  const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+  const home = loc.pathname === '/';
   useEffect(() => setOpen(false), [loc.pathname]);
-  useEffect(() => { const f = () => setScrolled(window.scrollY > 12); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
+  useEffect(() => {
+    const f = () => setCompact(window.scrollY > (home ? 230 : 140));
+    f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f);
+  }, [home]);
   const mac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform);
 
+  const Actions = (
+    <div className="mast-actions">
+      <button className="icon-btn" onClick={openSearch} aria-label={`Search (${mac ? '⌘' : 'Ctrl'} K)`} title={`Search · ${mac ? '⌘' : 'Ctrl'} K`}><Search size={16} /></button>
+      <button className="icon-btn" onClick={toggleTheme} aria-label={dark ? 'Day edition' : 'Night edition'} title={dark ? 'Day edition' : 'Night edition'}>{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
+      <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Sections" aria-expanded={open}>{open ? <X size={18} /> : <Menu size={18} />}</button>
+    </div>
+  );
+
   return (
-    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} />
-      <div className="header-inner">
-        <Logo title={settings.title} />
-        <nav className="nav" aria-label="Main">
-          {NAV.map(n => (
-            <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? 'active' : ''}>
-              {({ isActive }) => <>{isActive && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}<span>{n.label}</span></>}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="header-actions">
-          <button className="search-btn" onClick={openSearch} aria-label="Search and commands">
-            <Search size={14} /><span>Search</span><kbd>{mac ? '⌘' : 'Ctrl'} K</kbd>
-          </button>
-          <button className="icon-btn" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span key={dark ? 'sun' : 'moon'} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: .2 }} style={{ display: 'grid' }}>
-                {dark ? <Sun size={16} /> : <Moon size={16} />}
-              </motion.span>
-            </AnimatePresence>
-          </button>
-          <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <X size={18} /> : <Menu size={18} />}</button>
+    <>
+      <header className={`masthead ${home ? 'is-home' : ''}`}>
+        <div className="wrap mast-top">
+          <span className="mast-date">{formatDate(todayISO(), 'long')}</span>
+          {Actions}
         </div>
-      </div>
+        <motion.div className="wrap" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
+          <Link to="/" className="nameplate">{settings.title}</Link>
+          {home && <p className="motto">{settings.footer}</p>}
+        </motion.div>
+        <nav className="wrap sections-nav" aria-label="Sections"><SectionLinks /></nav>
+      </header>
+
+      <AnimatePresence>
+        {compact && (
+          <motion.div className="minibar" initial={{ y: '-100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: .25 }}>
+            <div className="wrap minibar-inner">
+              <Link to="/" className="mini-name">{settings.title}</Link>
+              <nav className="mini-nav" aria-label="Sections"><SectionLinks /></nav>
+              {Actions}
+            </div>
+            <motion.i className="read-progress" style={{ scaleX: progress }} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <AnimatePresence>
         {open && (
-          <motion.nav className="mobile-nav" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+          <motion.nav className="drawer-nav" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+            <button className="icon-btn drawer-close" onClick={() => setOpen(false)} aria-label="Close"><X size={18} /></button>
+            <span className="kicker">Sections</span>
             {NAV.map((n, i) => (
-              <motion.div key={n.to} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * .04 }}>
-                <NavLink to={n.to}><span className="mono">0{i + 1}</span>{n.label}</NavLink>
+              <motion.div key={n.to} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * .04 }}>
+                <NavLink to={n.to}>{n.label}</NavLink>
               </motion.div>
             ))}
-            <button className="mobile-search" onClick={openSearch}><Command size={14} /> Search everything</button>
+            <Link to="/topics">Topics</Link>
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
 
@@ -80,22 +91,17 @@ export function Footer() {
   const { settings } = useStore();
   return (
     <footer className="footer">
-      <div className="footer-glow" aria-hidden="true" />
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <Logo title={settings.title} />
-          <p>{settings.footer}</p>
-        </div>
-        <div className="footer-cols">
-          <div><span className="eyebrow">Read</span>{NAV.slice(0, 4).map(n => <Link key={n.to} to={n.to}>{n.label}</Link>)}</div>
-          <div><span className="eyebrow">Build</span>{NAV.slice(4).map(n => <Link key={n.to} to={n.to}>{n.label}</Link>)}<Link to="/topics">Topics</Link></div>
-          <div><span className="eyebrow">Elsewhere</span>
-            <a href="https://github.com/Wls-barr17" target="_blank" rel="noreferrer"><Github size={13} /> GitHub</a>
-            <a href="https://www.linkedin.com/in/wilson-bbarrera" target="_blank" rel="noreferrer"><Linkedin size={13} /> LinkedIn</a>
+      <div className="wrap">
+        <div className="footer-top">
+          <Link to="/" className="nameplate small">{settings.title}</Link>
+          <div className="footer-social">
+            <a href="https://github.com/Wls-barr17" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a>
+            <a href="https://www.linkedin.com/in/wilson-bbarrera" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
           </div>
         </div>
+        <nav className="footer-nav" aria-label="Footer"><SectionLinks /><Link to="/topics">Topics</Link></nav>
+        <div className="footer-base"><span>© {new Date().getFullYear()} Wilson Barrera</span><span>{settings.footer}</span></div>
       </div>
-      <div className="footer-base"><span>© {new Date().getFullYear()} Wilson Barrera</span><span className="mono">Built with React · Three.js · Firebase</span></div>
     </footer>
   );
 }
