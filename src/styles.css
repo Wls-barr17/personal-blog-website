@@ -329,8 +329,14 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
 .tab-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--kicker); }
 
 /* daily */
-.brief-day { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 30px; padding: 26px 0; border-top: 1px solid var(--ink); }
-.dateline { font: 700 1.15rem/1.25 var(--display); position: sticky; top: 70px; align-self: start; }
+.daily-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
+.daily-aside { position: sticky; top: 80px; padding-top: 6px; border-top: 3px double var(--ink); }
+.daily-aside .kicker { margin-top: 14px; }
+.daily-aside h1 { font: 900 2rem/1.05 var(--display); letter-spacing: -.01em; margin: 6px 0 12px; }
+.daily-aside p { font: italic .98rem/1.5 var(--serif); color: var(--muted); }
+.brief-day { padding: 0 0 18px; }
+.brief-day + .brief-day { margin-top: 10px; }
+.dateline { font: 700 1.05rem/1.25 var(--display); padding: 8px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 .brief-entries { display: grid; gap: 0; }
 .brief-entry > div { padding: 14px 10px 18px; margin: 0 -10px; border-bottom: 1px solid var(--line); }
 .brief-entry:last-child > div { border-bottom: 0; }
@@ -604,8 +610,9 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
   .more-stories, .split-2 { grid-template-columns: 1fr; }
   .cols-3, .cols-4 { grid-template-columns: minmax(0, 1fr); }
   .ruled > * { border-left: 0 !important; padding: 0 0 22px !important; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
-  .brief-day, .paper-entry > div { grid-template-columns: 1fr; gap: 10px; }
-  .dateline { position: static; }
+  .paper-entry > div { grid-template-columns: 1fr; gap: 10px; }
+  .daily-layout { grid-template-columns: 1fr; gap: 20px; }
+  .daily-aside { position: static; }
   .archive-top a.with-img { grid-template-columns: 1fr; }
   .archive-top a.with-img figure { order: -1; }
   .archive-row a { grid-template-columns: 1fr; gap: 8px; }

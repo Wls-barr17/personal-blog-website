@@ -1,11 +1,12 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
 import { ExternalLink, Lightbulb, Link2, MessageCircle, Newspaper, Rocket } from 'lucide-react';
 import { usePublished } from '../lib/store';
 import type { DailyKind } from '../lib/types';
-import { dayKey, formatDate, matches, safeHost, toDay } from '../lib/utils';
+import { dayKey, formatDate, safeHost, toDay } from '../lib/utils';
 import { useHashFocus } from '../lib/useHashFocus';
 import { useT } from '../lib/i18n';
-import { Empty, Reveal, SectionFront, Tabs } from '../components/ui';
+import { Empty, Reveal } from '../components/ui';
 
 export const DAILY_META: Record<DailyKind, { label: string; color: string; icon: ReactNode }> = {
   news: { label: 'News', color: '#2f6db5', icon: <Newspaper size={11} /> },
@@ -19,29 +20,22 @@ export default function Daily() {
   const { daily } = usePublished();
   const t = useT();
   useHashFocus([daily.length]);
-  const [kind, setKind] = useState('All');
-  const [q, setQ] = useState('');
-  const kinds = ['All', ...Object.values(DAILY_META).map(m => m.label)];
 
   const groups = useMemo(() => {
-    const list = daily.filter(d => (kind === 'All' || DAILY_META[d.kind]?.label === kind) && matches(q, d.title, d.text, d.tags));
-    const map = new Map<string, typeof list>();
-    for (const d of list) { const day = toDay(d.date); const key = day ? dayKey(day) : 'undated'; map.set(key, [...(map.get(key) || []), d]); }
+    const map = new Map<string, typeof daily>();
+    for (const d of daily) { const day = toDay(d.date); const key = day ? dayKey(day) : 'undated'; map.set(key, [...(map.get(key) || []), d]); }
     return [...map.values()].map(items => ({ date: items[0].date, items }));
-  }, [daily, kind, q]);
+  }, [daily]);
 
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Every day" title="The Daily Briefing">
-        <p>{t('Short dispatches: news worth knowing, things learned, links worth keeping and what got shipped.')}</p>
-      </SectionFront>
-
-      {daily.length > 0 && (
-        <div className="toolbar">
-          <Tabs options={kinds} value={kind} onChange={setKind} />
-          <input className="search-input" placeholder={t('Search the briefing')} value={q} onChange={e => setQ(e.target.value)} aria-label={t('Search the briefing')} />
-        </div>
-      )}
+    <main className="wrap page daily-layout">
+      <aside className="daily-aside">
+        <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .6 }}>
+          <span className="kicker">{t('Every day')}</span>
+          <h1>{t('The Daily Briefing')}</h1>
+          <p>{t('Short dispatches: news worth knowing, things learned, links worth keeping and what got shipped.')}</p>
+        </motion.div>
+      </aside>
 
       <div className="briefing-days">
         {groups.map((g, gi) => (
@@ -58,7 +52,7 @@ export default function Daily() {
                       <h3 className="headline">{d.title}</h3>
                       {d.text && <p>{d.text}</p>}
                       <div className="entry-meta">
-                        {d.tags.map(t => <span key={t} className="tag">#{t}</span>)}
+                        {d.tags.map(tag => <span key={tag} className="tag">#{tag}</span>)}
                         {d.url && <a href={d.url} target="_blank" rel="noreferrer" className="source">{d.source || safeHost(d.url)} <ExternalLink size={11} /></a>}
                       </div>
                     </div>
@@ -68,9 +62,8 @@ export default function Daily() {
             </div>
           </section>
         ))}
+        {daily.length === 0 && <Empty title="No briefings yet.">{t('The first entry will appear here.')}</Empty>}
       </div>
-      {daily.length === 0 && <Empty title="No briefings yet.">{t('The first entry will appear here.')}</Empty>}
-      {daily.length > 0 && groups.length === 0 && <Empty title="Nothing matches that filter." />}
     </main>
   );
 }
