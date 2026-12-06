@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, ExternalLink, Github, Play } from 'lucide-react';
 import { usePublished } from '../lib/store';
 import type { PaperStatus, RecKind } from '../lib/types';
-import { formatDate, matches, relativeDay } from '../lib/utils';
+import { formatDate, relativeDay } from '../lib/utils';
 import { useHashFocus } from '../lib/useHashFocus';
-import { Empty, Reveal, SectionFront, Stars, Tabs } from '../components/ui';
+import { Empty, Reveal, SidePage, Stars } from '../components/ui';
 import { useT } from '../lib/i18n';
 
 /* ---------- Papers ---------- */
@@ -15,19 +15,9 @@ export function Papers() {
   const { papers } = usePublished();
   const t = useT();
   useHashFocus([papers.length]);
-  const [st, setSt] = useState('All');
-  const [q, setQ] = useState('');
-  const opts = ['All', 'Now reading', 'Read', 'To read'];
-  const list = papers.filter(p => (st === 'All' || PAPER_STATUS[p.readingStatus] === st) && matches(q, p.title, p.authors, p.tldr, p.takeaway ?? '', p.tags, p.venue));
+  const list = papers;
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Research" title="The Reading Room"><p>{t('Papers, with a short summary and what each one is useful for.')}</p></SectionFront>
-      {papers.length > 0 && (
-        <div className="toolbar">
-          <Tabs options={opts} value={st} onChange={setSt} />
-          <input className="search-input" placeholder={t('Title, author, topic')} value={q} onChange={e => setQ(e.target.value)} aria-label={t('Search papers')} />
-        </div>
-      )}
+    <SidePage kicker="Research" title="The Reading Room" intro="Papers, with a short summary and what each one is useful for.">
       <div className="papers-list">
         {list.map((p, i) => (
           <Reveal key={p.id} as="article" delay={(i % 3) * .04} className="paper-entry">
@@ -52,8 +42,7 @@ export function Papers() {
         ))}
       </div>
       {papers.length === 0 && <Empty title="No papers yet." />}
-      {papers.length > 0 && list.length === 0 && <Empty title="No papers match." />}
-    </main>
+    </SidePage>
   );
 }
 
@@ -70,8 +59,7 @@ export function Picks() {
     return [...m.entries()];
   }, [recommendations]);
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Recommendations" title="Worth Your Time"><p>{t('Books, tools, courses, repositories and podcasts, each with a line on why.')}</p></SectionFront>
+    <SidePage kicker="Recommendations" title="Worth Your Time" intro="Books, tools, courses, repositories and podcasts, each with a line on why.">
       {groups.map(([label, items]) => (
         <section key={label} className="block">
           <div className="block-head"><h2>{t(label)}</h2></div>
@@ -91,7 +79,7 @@ export function Picks() {
         </section>
       ))}
       {recommendations.length === 0 && <Empty title="No recommendations yet." />}
-    </main>
+    </SidePage>
   );
 }
 
@@ -101,8 +89,7 @@ export function Projects() {
   const t = useT();
   useHashFocus([projects.length]);
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Workshop" title="Projects"><p>{t('Things I have built and am building.')}</p></SectionFront>
+    <SidePage kicker="Workshop" title="Projects" intro="Things I have built and am building.">
       <div className="cols-3 ruled projects">
         {projects.map((p, i) => (
           <Reveal key={p.id} as="article" delay={(i % 3) * .06} className="project-entry">
@@ -121,7 +108,7 @@ export function Projects() {
         ))}
       </div>
       {projects.length === 0 && <Empty title="No projects yet." />}
-    </main>
+    </SidePage>
   );
 }
 
@@ -130,8 +117,7 @@ export function Videos({ playVideo }: { playVideo: (v: any) => void }) {
   const { videos } = usePublished();
   const t = useT();
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Watch" title="Videos"><p>{t('Talks and videos worth watching.')}</p></SectionFront>
+    <SidePage kicker="Watch" title="Videos" intro="Talks and videos worth watching.">
       <div className="cols-3 ruled">
         {videos.map((v, i) => (
           <Reveal key={v.id} as="article" delay={(i % 3) * .06}>
@@ -146,7 +132,7 @@ export function Videos({ playVideo }: { playVideo: (v: any) => void }) {
         ))}
       </div>
       {videos.length === 0 && <Empty title="No videos yet." />}
-    </main>
+    </SidePage>
   );
 }
 
@@ -156,8 +142,7 @@ export function Notes() {
   const t = useT();
   useHashFocus([notes.length]);
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Opinion & asides" title="Notes & Margins"><p>{t('Short thoughts that do not need a whole article.')}</p></SectionFront>
+    <SidePage kicker="Opinion & asides" title="Notes & Margins" intro="Short thoughts that do not need a whole article.">
       <div className="notes-columns">
         {notes.map((n, i) => (
           <Reveal key={n.id} as="article" delay={(i % 3) * .05} className="note-entry">
@@ -171,7 +156,7 @@ export function Notes() {
         ))}
       </div>
       {notes.length === 0 && <Empty title="No notes yet." />}
-    </main>
+    </SidePage>
   );
 }
 
@@ -191,8 +176,7 @@ export function Topics() {
     return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [pub]);
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Index" title="Topics"><p>{t('Every tag across the site, alphabetically.')}</p></SectionFront>
+    <SidePage kicker="Index" title="Topics" intro="Every tag across the site, alphabetically.">
       <div className="topics-index">
         {index.map(([tag, v]) => (
           <section key={tag} id={tag} className="topic-entry">
@@ -202,7 +186,7 @@ export function Topics() {
         ))}
       </div>
       {index.length === 0 && <Empty title="No topics yet." />}
-    </main>
+    </SidePage>
   );
 }
 
@@ -213,10 +197,9 @@ export function CustomSection() {
   const s = sections.find(x => x.type === 'custom' && x.slug === slug);
   if (!s) return <NotFound />;
   return (
-    <main className="wrap page">
-      <SectionFront title={s.title}><p>{s.description}</p></SectionFront>
+    <SidePage title={s.title} intro={s.description}>
       <div className="prose">{s.content ? s.content.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>) : <Empty title="Nothing here yet." />}</div>
-    </main>
+    </SidePage>
   );
 }
 

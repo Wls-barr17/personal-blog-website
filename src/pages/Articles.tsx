@@ -3,32 +3,17 @@ import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Link2 } from 'lucide-react';
 import { usePublished, useStore } from '../lib/store';
-import { formatDate, matches, withHeadingIds } from '../lib/utils';
-import { Empty, Reveal, SectionFront, Tabs } from '../components/ui';
+import { formatDate, withHeadingIds } from '../lib/utils';
+import { Empty, Reveal, SidePage } from '../components/ui';
 import { useT } from '../lib/i18n';
 
 export function Articles() {
   const { posts } = usePublished();
   const t = useT();
-  const [cat, setCat] = useState('All');
-  const [q, setQ] = useState('');
-  const cats = ['All', ...Array.from(new Set(posts.map(p => p.category).filter(Boolean) as string[]))];
-  const list = posts.filter(p => (cat === 'All' || p.category === cat) && matches(q, p.title, p.excerpt, p.content, p.tags, p.category ?? ''));
-  const [top, ...rest] = list;
+  const [top, ...rest] = posts;
 
   return (
-    <main className="wrap page">
-      <SectionFront kicker="Long reads" title="Articles">
-        <p>{t('Essays, build logs and tutorials.')}</p>
-      </SectionFront>
-
-      {posts.length > 0 && (
-        <div className="toolbar">
-          <Tabs options={cats} value={cat} onChange={setCat} />
-          <input className="search-input" placeholder={t('Search articles')} value={q} onChange={e => setQ(e.target.value)} aria-label={t('Search articles')} />
-        </div>
-      )}
-
+    <SidePage kicker="Long reads" title="Articles" intro="Essays, build logs and tutorials.">
       {top && (
         <Reveal as="article" className="archive-top">
           <Link to={`/blog/${top.slug}`} className={top.cover ? 'with-img' : ''}>
@@ -60,8 +45,7 @@ export function Articles() {
         ))}
       </div>
       {posts.length === 0 && <Empty title="No articles published yet." />}
-      {posts.length > 0 && list.length === 0 && <Empty title="No articles match." />}
-    </main>
+    </SidePage>
   );
 }
 

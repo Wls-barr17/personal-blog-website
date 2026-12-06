@@ -35,6 +35,23 @@ export function SectionFront({ kicker, title, children }: { kicker?: string; tit
   );
 }
 
+/** Section page: a narrow sticky column with the section's name, content on the right. */
+export function SidePage({ kicker, title, intro, children }: { kicker?: string; title: string; intro?: string; children: ReactNode }) {
+  const t = useT();
+  return (
+    <main className="wrap page side-layout">
+      <aside className="side-aside">
+        <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .6 }}>
+          {kicker && <span className="kicker">{t(kicker)}</span>}
+          <h1>{t(title)}</h1>
+          {intro && <p>{t(intro)}</p>}
+        </motion.div>
+      </aside>
+      <div className="side-main">{children}</div>
+    </main>
+  );
+}
+
 /** Block heading inside a page, e.g. on the front page. */
 export function BlockHead({ title, to, more = 'See all' }: { title: string; to?: string; more?: string }) {
   const t = useT();

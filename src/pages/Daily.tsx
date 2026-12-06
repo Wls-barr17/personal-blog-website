@@ -1,12 +1,11 @@
 import { useMemo, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
 import { ExternalLink, Lightbulb, Link2, MessageCircle, Newspaper, Rocket } from 'lucide-react';
 import { usePublished } from '../lib/store';
 import type { DailyKind } from '../lib/types';
 import { dayKey, formatDate, safeHost, toDay } from '../lib/utils';
 import { useHashFocus } from '../lib/useHashFocus';
 import { useT } from '../lib/i18n';
-import { Empty, Reveal } from '../components/ui';
+import { Empty, Reveal, SidePage } from '../components/ui';
 
 export const DAILY_META: Record<DailyKind, { label: string; color: string; icon: ReactNode }> = {
   news: { label: 'News', color: '#2f6db5', icon: <Newspaper size={11} /> },
@@ -28,15 +27,7 @@ export default function Daily() {
   }, [daily]);
 
   return (
-    <main className="wrap page daily-layout">
-      <aside className="daily-aside">
-        <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .6 }}>
-          <span className="kicker">{t('Every day')}</span>
-          <h1>{t('The Daily Briefing')}</h1>
-          <p>{t('Short dispatches: news worth knowing, things learned, links worth keeping and what got shipped.')}</p>
-        </motion.div>
-      </aside>
-
+    <SidePage kicker="Every day" title="The Daily Briefing" intro="Short dispatches: news worth knowing, things learned, links worth keeping and what got shipped.">
       <div className="briefing-days">
         {groups.map((g, gi) => (
           <section key={gi} className="brief-day">
@@ -64,6 +55,6 @@ export default function Daily() {
         ))}
         {daily.length === 0 && <Empty title="No briefings yet.">{t('The first entry will appear here.')}</Empty>}
       </div>
-    </main>
+    </SidePage>
   );
 }
