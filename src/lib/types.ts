@@ -27,6 +27,7 @@ export type Daily = Base & {
   text: string;
   url?: string;
   source?: string;
+  image?: string;
 };
 
 export type PaperStatus = 'to-read' | 'reading' | 'read';

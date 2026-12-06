@@ -11,7 +11,7 @@ export const DAILY_META: Record<DailyKind, { label: string; color: string; icon:
   til: { label: 'TIL', color: '#1f8a5b', icon: <Lightbulb size={11} /> },
   link: { label: 'Link', color: '#b7791f', icon: <Link2 size={11} /> },
   thought: { label: 'Thought', color: '#7a4fc4', icon: <MessageCircle size={11} /> },
-  release: { label: 'Shipped', color: '#c0392b', icon: <Rocket size={11} /> },
+  release: { label: 'Shipped', color: '#0e7490', icon: <Rocket size={11} /> },
 };
 
 export default function Daily() {
@@ -51,6 +51,7 @@ export default function Daily() {
                 return (
                   <Reveal key={d.id} as="article" delay={i * .04} className="brief-entry">
                     <div id={d.id}>
+                      {d.image && <figure className="brief-photo"><img src={d.image} alt="" loading="lazy" /></figure>}
                       <span className="kicker" style={{ color: M.color }}>{M.label}</span>
                       <h3 className="headline">{d.title}</h3>
                       {d.text && <p>{d.text}</p>}

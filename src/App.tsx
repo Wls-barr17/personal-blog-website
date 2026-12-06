@@ -81,7 +81,7 @@ export default function App() {
         </AnimatePresence>
       </div>
       {!isAdmin && <Footer />}
-      <AnimatePresence>{palette && <CommandPalette close={() => setPalette(false)} go={go} toggleTheme={toggleTheme} playVideo={setVideo} />}</AnimatePresence>
+      <AnimatePresence>{palette && <CommandPalette close={() => setPalette(false)} go={go} playVideo={setVideo} />}</AnimatePresence>
       <AnimatePresence>{video && <VideoModal video={video} close={() => setVideo(null)} />}</AnimatePresence>
       <AnimatePresence>{toast && <motion.div className="toast" role="status" initial={{ opacity: 0, y: 20, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 10, x: '-50%' }}><Check size={15} />{toast}</motion.div>}</AnimatePresence>
     </div>

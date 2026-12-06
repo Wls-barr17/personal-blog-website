@@ -51,7 +51,6 @@ export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; tog
         </div>
         <motion.div className="wrap" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
           <Link to="/" className="nameplate">{settings.title}</Link>
-          {home && <p className="motto">{settings.footer}</p>}
         </motion.div>
         <nav className="wrap sections-nav" aria-label="Sections"><SectionLinks /></nav>
       </header>
@@ -99,7 +98,6 @@ export function Footer() {
             <a href="https://www.linkedin.com/in/wilson-bbarrera" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
           </div>
         </div>
-        <nav className="footer-nav" aria-label="Footer"><SectionLinks /><Link to="/topics">Topics</Link></nav>
         <div className="footer-base"><span>© {new Date().getFullYear()} Wilson Barrera</span><span>{settings.footer}</span></div>
       </div>
     </footer>
