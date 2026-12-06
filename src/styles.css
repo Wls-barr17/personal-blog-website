@@ -558,6 +558,11 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
 .admin-head h1, .drawer > header h2, .gate-card h1 { font-family: var(--display) !important; font-weight: 800 !important; }
 .palette, .video-dialog, .drawer { border-radius: 4px !important; }
 
+/* nav search */
+.nav-search { display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px var(--font); padding-top: 2px; padding-bottom: 2px; color: var(--text-2); padding-left: 18px; margin-left: 4px; border-left: 1px solid var(--line-hi); }
+.nav-search:hover { color: var(--kicker); }
+.drawer-search { display: flex; align-items: center; gap: 10px; font: 700 1.6rem var(--display); color: var(--kicker); padding: 8px 0; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; min-height: 0; text-align: left; }

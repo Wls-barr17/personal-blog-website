@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
+import { Github, Linkedin, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useStore } from '../lib/store';
 
 export const NAV = [
@@ -18,7 +18,7 @@ function SectionLinks() {
   return <>{NAV.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? 'on' : ''}>{n.label}</NavLink>)}</>;
 }
 
-export function Masthead({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => void }) {
+export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; toggleTheme: () => void; openSearch: () => void }) {
   const { settings } = useStore();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
@@ -47,7 +47,7 @@ export function Masthead({ dark, toggleTheme }: { dark: boolean; toggleTheme: ()
           <Link to="/" className="nameplate">{settings.title}</Link>
           {Actions}
         </motion.div>
-        <nav className="wrap sections-nav" aria-label="Sections"><SectionLinks /></nav>
+        <nav className="wrap sections-nav" aria-label="Sections"><SectionLinks /><button className="nav-search" onClick={openSearch} aria-label="Search" title="Search · Ctrl K"><Search size={14} /> Search</button></nav>
       </header>
 
       <AnimatePresence>
@@ -55,7 +55,7 @@ export function Masthead({ dark, toggleTheme }: { dark: boolean; toggleTheme: ()
           <motion.div className="minibar" initial={{ y: '-100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: .25 }}>
             <div className="wrap minibar-inner">
               <Link to="/" className="mini-name">{settings.title}</Link>
-              <nav className="mini-nav" aria-label="Sections"><SectionLinks /></nav>
+              <nav className="mini-nav" aria-label="Sections"><SectionLinks /><button className="nav-search" onClick={openSearch} aria-label="Search" title="Search · Ctrl K"><Search size={14} /> Search</button></nav>
               {Actions}
             </div>
             <motion.i className="read-progress" style={{ scaleX: progress }} />
@@ -74,6 +74,7 @@ export function Masthead({ dark, toggleTheme }: { dark: boolean; toggleTheme: ()
               </motion.div>
             ))}
             <Link to="/topics">Topics</Link>
+            <button className="drawer-search" onClick={() => { setOpen(false); openSearch(); }}><Search size={18} /> Search</button>
           </motion.nav>
         )}
       </AnimatePresence>
