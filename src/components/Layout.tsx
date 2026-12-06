@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Github, Linkedin, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { formatDate, todayISO } from '../lib/utils';
 
 export const NAV = [
   { to: '/daily', label: 'Daily' },
@@ -50,7 +51,7 @@ export function Masthead({ dark, toggleTheme, openSearch }: { dark: boolean; tog
     <>
       <header className={`masthead ${home ? 'is-home' : ''}`}>
         <motion.div className="wrap mast-top" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
-          <span aria-hidden="true" />
+          {home ? <span aria-hidden="true" /> : <span className="mast-date">{formatDate(todayISO(), 'long')}</span>}
           <Link to="/" className="nameplate"><Name title={settings.title} /></Link>
           {Actions}
         </motion.div>
