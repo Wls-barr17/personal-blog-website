@@ -2,12 +2,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import {
-  ArrowDown, ArrowLeft, ArrowUp, Bold, BookMarked, Check, Code2, Eye, FileCode, FileText, Hash, Heading2, Heading3,
-  Italic, LayoutDashboard, Lightbulb, Link2, List, LogOut, PanelsTopLeft, Pencil, Play, Plus, Quote, Search, Settings, Star, Trash2, Upload, X, Zap,
-} from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, Bold, BookMarked, Check, Code2, Eye, FileCode, FileText, Hash, Heading2, Heading3, Italic, LayoutDashboard, Lightbulb, Link2, List, LogOut, PanelsTopLeft, Pencil, Play, Plus, Quote, Search, Settings, Star, Trash2, Upload, X, Zap } from 'lucide-react';
 import { auth, firebaseEnabled } from '../firebase';
-import { uploadMedia } from '../firebase-services';
 import { useStore } from '../lib/store';
 import type { AnyItem as StoreItem, Section } from '../lib/types';
 type AnyItem = Exclude<StoreItem, Section>;
@@ -101,11 +97,7 @@ function FieldInput({ f, value, set, notify }: { f: Field; value: any; set: (v: 
     );
     case 'image': return (
       <div className="image-input">
-        <input value={v} onChange={e => set(e.target.value)} placeholder="https://… (optional)" />
-        {firebaseEnabled && <label className="btn ghost small"><Upload size={13} /> Upload<input type="file" accept="image/*" hidden onChange={async e => {
-          const file = e.target.files?.[0]; if (!file) return;
-          try { const m = await uploadMedia(file); set(m.url); notify('Image uploaded'); } catch (err: any) { notify(err.message || 'Upload failed'); }
-        }} /></label>}
+        <input value={v} onChange={e => set(e.target.value)} placeholder="Image URL: https://… (optional)" />
         {v && <img src={v} alt="" />}
       </div>
     );
