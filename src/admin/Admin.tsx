@@ -95,12 +95,7 @@ function FieldInput({ f, value, set, notify }: { f: Field; value: any; set: (v: 
     case 'rating': return (
       <div className="rating-input">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} onClick={() => set(n === Number(v) ? 0 : n)} aria-label={`${n} stars`}><Star size={18} fill={n <= Number(v) ? 'currentColor' : 'none'} /></button>)}</div>
     );
-    case 'image': return (
-      <div className="image-input">
-        <input value={v} onChange={e => set(e.target.value)} placeholder="Image URL: https://… (optional)" />
-        {v && <img src={v} alt="" />}
-      </div>
-    );
+    case 'image': return <ImageField value={v} onChange={set} />;
     default: return <input type={f.type === 'url' ? 'url' : 'text'} value={v} onChange={e => set(e.target.value)} placeholder={f.placeholder} required={f.required} />;
   }
 }
@@ -257,6 +252,24 @@ export default function Admin() {
       </section>
 
       <AnimatePresence>{editing && contentTab && <Editor key={editing.item?.id || 'new'} tab={contentTab} item={editing.item} close={() => setEditing(null)} />}</AnimatePresence>
+    </div>
+  );
+}
+
+/** Image link with a live preview and a clear message when the link is not an image. */
+function ImageField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [state, setState] = useState<'idle' | 'ok' | 'bad'>('idle');
+  const v = value.trim();
+  const notUrl = v !== '' && !/^https?:\/\//i.test(v);
+  const pageLink = /drive\.google\.com|photos\.app\.goo\.gl|photos\.google\.com|pinterest\.|instagram\.com/i.test(v);
+  useEffect(() => setState('idle'), [v]);
+  return (
+    <div className="image-input">
+      <input value={value} onChange={e => onChange(e.target.value)} placeholder="https://…/photo.jpg (optional)" />
+      {notUrl && <small className="img-warn">This is not a link. Paste an address that starts with https://</small>}
+      {!notUrl && pageLink && <small className="img-warn">That is a link to a page, not to the image itself. Open the image, right-click it and choose “Copy image address”.</small>}
+      {v && !notUrl && <img src={v} alt="" onLoad={() => setState('ok')} onError={() => setState('bad')} style={state === 'bad' ? { display: 'none' } : undefined} />}
+      {state === 'bad' && !pageLink && <small className="img-warn">This link does not load an image. Right-click the image and choose “Copy image address”; it usually ends in .jpg, .png or .webp.</small>}
     </div>
   );
 }

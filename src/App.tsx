@@ -51,6 +51,18 @@ export default function App() {
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, []);
 
+  // Hide any public image whose link is broken, instead of showing a broken icon.
+  useEffect(() => {
+    const onErr = (e: Event) => {
+      const img = e.target as HTMLElement;
+      if (img?.tagName !== 'IMG' || img.closest('.admin')) return;
+      const box = img.closest('figure') ?? img;
+      (box as HTMLElement).style.display = 'none';
+    };
+    window.addEventListener('error', onErr, true);
+    return () => window.removeEventListener('error', onErr, true);
+  }, []);
+
   const toggleTheme = useCallback(() => setDark(d => !d), []);
   const go = useCallback((to: string) => nav(to), [nav]);
   const errorList = Object.entries(errors);

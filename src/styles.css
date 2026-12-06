@@ -553,6 +553,7 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
 .drawer > footer div { display: flex; gap: 8px; }
 .rating-input { display: flex; gap: 4px; color: var(--amber); height: 42px; align-items: center; }
 .image-input { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.img-warn { grid-column: 1 / -1; color: #b45309; font-size: 12.5px; line-height: 1.4; }
 .image-input img { grid-column: 1 / -1; max-height: 160px; border-radius: 10px; object-fit: cover; width: 100%; }
 .rich { border: 1px solid var(--line-hi); border-radius: 12px; overflow: hidden; background: var(--bg-2); }
 .rich-tools { display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: wrap; }
