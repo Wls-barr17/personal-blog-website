@@ -11,7 +11,7 @@ const LOCAL_KEY = 'notebook:v3';
 const DEFAULT_SETTINGS: SiteSettings = {
   title: 'The Daily Barr',
   description: 'I am Wilson Barrera, a software engineer. A daily log of what I build, read and learn — projects, papers and recommendations.',
-  footer: 'A space to think out loud.',
+  footer: 'I write to understand. Explaining an idea is how I find out whether I really know it.',
 };
 
 type Store = {
@@ -64,7 +64,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       // The site name is fixed in code so an old value stored in Firestore can't replace it.
       title: DEFAULT_SETTINGS.title,
       description: s.description && s.description !== 'Un espacio independiente para compartir ideas.' ? s.description : DEFAULT_SETTINGS.description,
-      footer: s.footer && s.footer !== 'Un espacio para pensar en voz alta.' ? s.footer : DEFAULT_SETTINGS.footer,
+      // Fixed in code, like the site name.
+      footer: DEFAULT_SETTINGS.footer,
     }), () => { /* settings are optional; defaults stay */ });
   }, []);
 

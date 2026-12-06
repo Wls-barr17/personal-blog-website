@@ -267,7 +267,6 @@ function SettingsForm({ initial, onSave }: { initial: { title: string; descripti
   return (
     <form className="card form" onSubmit={e => { e.preventDefault(); onSave(s); }}>
       <label className="field"><span>Hero description</span><textarea rows={3} value={s.description} onChange={e => setS({ ...s, description: e.target.value })} /></label>
-      <label className="field"><span>Footer line</span><input value={s.footer} onChange={e => setS({ ...s, footer: e.target.value })} /></label>
       <button className="btn primary"><Check size={15} /> Save settings</button>
     </form>
   );
