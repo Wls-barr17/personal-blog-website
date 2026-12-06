@@ -20,7 +20,7 @@ html[data-theme='light'] {
   --accent: #326891; --kicker: #1f5fbf;
   --glow: rgba(50, 104, 145, .18);
   --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -16px rgba(0,0,0,.18);
-  --paper: #fffdf8; --screen: #1d2433; --robot-a: #9cc3e8; --robot-b: #6f8fd6;
+  --paper: #fffdf8; --paper-ink: #1a1a1a; --screen: #1d2433; --robot-a: #9cc3e8; --robot-b: #6f8fd6;
 }
 html[data-theme='dark'] {
   color-scheme: dark;
@@ -31,7 +31,7 @@ html[data-theme='dark'] {
   --accent: #7fb2dd; --kicker: #6ea8ff;
   --glow: rgba(127, 178, 221, .2);
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -18px rgba(0,0,0,.7);
-  --paper: #f1efe8; --screen: #0b0e16; --robot-a: #5d7fb8; --robot-b: #3e4f8f;
+  --paper: #f1efe8; --paper-ink: #1a1a1a; --screen: #0b0e16; --robot-a: #5d7fb8; --robot-b: #3e4f8f;
 }
 
 /* ---------- reset ---------- */
@@ -247,7 +247,7 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
 @keyframes beat { 15% { transform: scale(1.25); } 30% { transform: scale(1); } }
 .rb-paper { animation: rustle 5s ease-in-out infinite; transform-origin: 210px 310px; }
 @keyframes rustle { 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.2deg); } }
-.rb-label { font: 800 12px var(--font); letter-spacing: .1em; fill: var(--ink); }
+.rb-label { font: 800 12px var(--font); letter-spacing: .1em; fill: var(--paper-ink); }
 .rb-label.inv { fill: var(--bg); }
 .rb-bit { animation: bob 6s ease-in-out infinite; }
 .rb-bit.b2 { animation-delay: -1.5s; } .rb-bit.b3 { animation-delay: -3s; } .rb-bit.b4 { animation-delay: -4.5s; }

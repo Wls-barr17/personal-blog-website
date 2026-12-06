@@ -74,10 +74,10 @@ export default function Robot({ className = '' }: { className?: string }) {
         <g className="rb-paper">
           <path d="M100 262l118 -12 6 104 -118 14z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
           <path d="M218 250l104 10 -4 106 -94 -12z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
-          <path d="M116 276l86 -9" stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
-          <path d="M118 296l40 -4M119 308l40 -4M120 320l40 -4M121 332l40 -4" stroke="var(--ink)" strokeWidth="2.4" opacity=".55" strokeLinecap="round" />
+          <path d="M116 276l86 -9" stroke="var(--paper-ink)" strokeWidth="7" strokeLinecap="round" />
+          <path d="M118 296l40 -4M119 308l40 -4M120 320l40 -4M121 332l40 -4" stroke="var(--paper-ink)" strokeWidth="2.4" opacity=".55" strokeLinecap="round" />
           <rect x="166" y="286" width="38" height="40" transform="rotate(-5 185 306)" fill="var(--kicker)" opacity=".75" />
-          <path d="M234 268l72 7M233 286l72 7M232 300l72 7M231 314l72 7M230 328l50 5" stroke="var(--ink)" strokeWidth="2.4" opacity=".55" strokeLinecap="round" />
+          <path d="M234 268l72 7M233 286l72 7M232 300l72 7M231 314l72 7M230 328l50 5" stroke="var(--paper-ink)" strokeWidth="2.4" opacity=".55" strokeLinecap="round" />
           {/* hands */}
           <circle cx="104" cy="300" r="15" fill="url(#rb-body)" stroke="var(--ink)" strokeWidth="3.5" />
           <circle cx="318" cy="300" r="15" fill="url(#rb-body)" stroke="var(--ink)" strokeWidth="3.5" />
