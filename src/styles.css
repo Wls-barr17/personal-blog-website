@@ -1,5 +1,5 @@
 /* =========================================================
-   Notebook — editorial (newspaper) design system
+   The Daily B. — editorial (newspaper) design system
    ========================================================= */
 :root {
   --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -557,6 +557,9 @@ a:hover figure img, button:hover figure img { transform: scale(1.04); }
 
 .admin-head h1, .drawer > header h2, .gate-card h1 { font-family: var(--display) !important; font-weight: 800 !important; }
 .palette, .video-dialog, .drawer { border-radius: 4px !important; }
+
+/* nameplate mark */
+.name-mark { color: var(--kicker); font-style: italic; }
 
 /* nav search */
 .nav-search { display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px var(--font); padding-top: 2px; padding-bottom: 2px; color: var(--text-2); padding-left: 18px; margin-left: 4px; border-left: 1px solid var(--line-hi); }

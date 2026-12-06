@@ -37,7 +37,7 @@ export function AdminGate({ children }: { children: ReactNode }) {
   if (!user) return (
     <main className="gate">
       <motion.form className="card gate-card" onSubmit={login} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <span className="eyebrow">Notebook · admin</span>
+        <span className="eyebrow">The Daily B. · admin</span>
         <h1>Sign in</h1>
         <label>Email<input type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} /></label>
         <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} /></label>

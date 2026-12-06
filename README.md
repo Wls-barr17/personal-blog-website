@@ -1,4 +1,4 @@
-# Notebook — personal blog (v2, newspaper edition)
+# The Daily B. — personal blog (v2, newspaper edition)
 
 A personal blog with a newspaper-style layout, built with React, TypeScript, Vite, Framer Motion, Three.js and Firebase. The site ships **with no sample content**: everything comes from what you publish in the admin. The only exception is a fallback list of the projects from the portfolio, which shows until you publish your own projects.
 
