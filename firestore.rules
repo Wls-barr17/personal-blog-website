@@ -12,6 +12,9 @@ service cloud.firestore {
     match /videos/{id} { allow read: if resource.data.status == 'published' || resource.data.visibility == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }
     match /projects/{id} { allow read: if resource.data.visibility == 'published' || resource.data.status == 'published' || isAdmin(); allow create, update: if isAdmin() && projectPinRegistryIsValid(id); allow delete: if isAdmin(); }
     match /notes/{id} { allow read: if resource.data.status == 'published' || resource.data.visibility == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }
+    match /daily/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }
+    match /papers/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }
+    match /recommendations/{id} { allow read: if resource.data.status == 'published' || isAdmin(); allow create, update, delete: if isAdmin(); }
     match /categories/{id} { allow read: if true; allow write: if isAdmin(); }
     match /tags/{id} { allow read: if true; allow write: if isAdmin(); }
     match /sections/{id} { allow read: if resource.data.enabled == true || isAdmin(); allow write: if isAdmin(); }
